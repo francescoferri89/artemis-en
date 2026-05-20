@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artemis II Mission - "J. C. Maxwell" High School</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Orbitron:wght@500;700&display=swap');
+
+        :root {
+            --nasa-blue: #0b3d91;
+            --nasa-red: #fc3d21;
+            --nasa-green: #2ecc71;
+            --dark-bg: rgba(18, 18, 18, 0.85);
+            --panel-bg: rgba(30, 30, 30, 0.95);
+            --text-main: #e0e0e0;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif; 
+            background-image: url('sfondo_artemis.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; 
+            background-color: #000;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1, h2, h3 { font-family: 'Orbitron', sans-serif; }
+
+        .hero-section {
+            height: 100vh; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .header {
+            background-color: var(--dark-bg);
+            padding: 40px 60px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.8);
+            border-bottom: 5px solid var(--nasa-red);
+        }
+
+        .header h1 { color: white; margin: 0; font-size: 3.5em; text-transform: uppercase; letter-spacing: 3px; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); }
+        .header h2 { color: var(--nasa-red); margin: 15px 0 0 0; font-weight: 300; font-size: 1.5em; }
+
+        .start-btn {
+            background-color: var(--nasa-blue);
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 50px;
+            font-size: 1.2em;
+            padding: 15px 30px;
+            border-radius: 30px;
+            animation: pulse 2s infinite; 
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        .content-container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+
+        .level-container {
+            background-color: var(--panel-bg);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.8);
+            border-left: 8px solid var(--nasa-blue);
+        }
+
+        .hidden { display: none; }
+        
+        h3 { color: var(--nasa-red); border-bottom: 1px solid #444; padding-bottom: 10px; font-size: 1.5em; }
+        a { color: #4da6ff; text-decoration: none; }
+        .missione-img { width: 100%; max-width: 600px; height: auto; border-radius: 8px; display: block; margin: 25px auto; box-shadow: 0 4px 10px rgba(0,0,0,0.6); }
+        
+        /* --- FEEDBACK STYLES --- */
+        .question { margin-bottom: 25px; padding: 15px; border-radius: 8px; transition: all 0.3s; }
+        .unanswered { border: 2px solid var(--nasa-red); background: rgba(252, 61, 33, 0.1); }
+        .option-label { display: block; margin: 10px 0; padding: 5px; border-radius: 4px; transition: color 0.3s; }
+        .choice-correct { color: var(--nasa-green) !important; font-weight: bold; }
+        .choice-wrong { color: var(--nasa-red) !important; font-weight: bold; }
+
+        input[type="text"] { 
+            background-color: #333; border: 2px solid #555; color: white; padding: 8px; border-radius: 4px; width: 150px; font-family: 'Montserrat', sans-serif; transition: 0.3s;
+        }
+        .input-correct { border-color: var(--nasa-green) !important; color: var(--nasa-green) !important; }
+        .input-wrong { border-color: var(--nasa-red) !important; color: var(--nasa-red) !important; }
+
+        .action-btn {
+            background-color: var(--nasa-blue); color: white; border: none; padding: 12px 25px; font-size: 1em; border-radius: 5px; cursor: pointer; font-weight: 600; margin-top: 15px; font-family: 'Montserrat', sans-serif;
+        }
+
+        #punteggioBox {
+            margin-top: 30px; padding: 30px; background: rgba(11, 61, 145, 0.2); border: 2px solid var(--nasa-blue); border-radius: 15px; text-align: center; font-size: 1.6em; font-family: 'Orbitron', sans-serif;
+        }
+
+        .sources { font-size: 0.85em; color: #aaa; margin-top: 20px; border-top: 1px dashed #555; padding-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="hero-section">
+        <div class="header">
+            <h1>Physics Mission: Artemis II</h1>
+            <h2>Istituto d'Istruzione Superiore "J. C. Maxwell"</h2>
+        </div>
+        <button id="startBtn" class="start-btn" onclick="startMission()">Start the Mission ▼</button>
+    </div>
+
+    <div class="content-container">
+
+        <div id="level1" class="level-container hidden">
+            <h3>Level 1: Introduction to the Mission</h3>
+            <p>Before tackling the physics calculations related to the space mission, it is necessary to understand the context of the operation. Carefully read the article at the following link:</p>
+            <p><a href="https://www.geopop.it/artemis-2-lancio-nasa-uomo-attorno-orbita-luna-quando-missione/" target="_blank">Artemis 2: launch, purpose, and details of the crewed space mission to the Moon (Geopop)</a></p>
+            
+            <img src="orion.jpg" alt="Orion Spacecraft" class="missione-img">
+            
+            <p>After reading, answer the following questions to unlock the next level.</p>
+            
+            <div id="q1_container" class="question">
+                <p><strong>1. What is the primary objective of the Artemis II mission?</strong></p>
+                <label class="option-label"><input type="radio" name="q1" value="A"> A) To perform the first human moon landing at the lunar South Pole.</label>
+                <label class="option-label"><input type="radio" name="q1" value="B"> B) To perform a crewed flyby around the Moon to test life support systems.</label>
+                <label class="option-label"><input type="radio" name="q1" value="C"> C) To place the first modules of the Lunar Gateway station into orbit.</label>
+                <label class="option-label"><input type="radio" name="q1" value="D"> D) To collect lunar regolith samples using robotic arms.</label>
+            </div>
+
+            <div id="q2_container" class="question">
+                <p><strong>2. Which spacecraft, powered by the powerful SLS rocket, will host the crew during the journey?</strong></p>
+                <label class="option-label"><input type="radio" name="q2" value="A"> A) The Crew Dragon spacecraft.</label>
+                <label class="option-label"><input type="radio" name="q2" value="B"> B) The Apollo capsule.</label>
+                <label class="option-label"><input type="radio" name="q2" value="C"> C) The Orion spacecraft.</label>
+                <label class="option-label"><input type="radio" name="q2" value="D"> D) The Space Shuttle.</label>
+            </div>
+
+            <div id="q3_container" class="question">
+                <p><strong>3. What type of trajectory will the spacecraft follow to safely return to Earth without the need for prolonged engine burns?</strong></p>
+                <label class="option-label"><input type="radio" name="q3" value="A"> A) A low lunar circular orbit (Low Lunar Orbit).</label>
+                <label class="option-label"><input type="radio" name="q3" value="B"> B) A continuous spiral trajectory.</label>
+                <label class="option-label"><input type="radio" name="q3" value="C"> C) A geostationary orbit.</label>
+                <label class="option-label"><input type="radio" name="q3" value="D"> D) A "free-return" trajectory (free-return trajectory).</label>
+            </div>
+
+            <button class="action-btn" onclick="validateL1()">Next Level</button>
+        </div>
+
+        <div id="level2" class="level-container hidden">
+            <h3>Level 2: Circular Motion – Astronaut Training</h3>
+            <p>Before heading into space, the crew must prepare for the intense accelerations of the launch phase. The human training centrifuge consists of a mechanical arm with a cabin attached to its end moving in uniform circular motion.</p>
+            
+            <img src="centrifuga.jpg" alt="NASA Centrifuge" class="missione-img">
+
+            <p>Let's consider an astronaut of mass <strong>m = 75 kg</strong> inside a centrifuge with an arm radius <strong>r = 8.0 m</strong>. During an endurance test, the rotation must generate a centripetal acceleration on the cabin equal to <strong>4g</strong> (where g = 9.81 m/s² is the Earth's gravitational acceleration).</p>
+            
+            <div class="input-group">
+                <label>1. Determine the magnitude of the centripetal force acting on the astronaut (in N): </label><br>
+                <input type="text" id="l2_fc">
+            </div>
+            <div class="input-group">
+                <label>2. Calculate the tangential velocity of the cabin (in m/s): </label><br>
+                <input type="text" id="l2_v">
+            </div>
+            <div class="input-group">
+                <label>3. What is the required rotation frequency (in Hz)? </label><br>
+                <input type="text" id="l2_f">
+            </div>
+            
+            <button class="action-btn" onclick="validateL2()">Next Level</button>
+            <div class="sources">Source: <a href="https://www.astronaut.center/space/human-centrifuge/" target="_blank">Analog Astronaut Training Center - Human Centrifuge</a></div>
+        </div>
+
+        <div id="level3" class="level-container hidden">
+            <h3>Level 3: Universal Gravitation – Traveling to the Moon</h3>
+            <p>Having left Earth's orbit, let's look at the gravitational force experienced by the Orion spacecraft during its journey. The Orion spacecraft has an approximate mass of <strong>m = 26500 kg</strong>.</p>
+            <p>Use the following data:</p>
+            <ul>
+                <li>G = 6.67 × 10⁻¹¹ N·m²/kg²</li>
+                <li>Mass of the Earth (M_t) = 5.97 × 10²⁴ kg</li>
+                <li>Radius of the Earth (R_t) = 6371 km</li>
+                <li>Mass of the Moon (M_l) = 7.35 × 10²² kg</li>
+                <li>Average Earth-Moon distance (center-to-center) = 3.84 × 10⁸ m</li>
+            </ul>
+            
+            <div class="input-group">
+                <label>1. In the first phase of the motion, the Moon's gravity is negligible. Determine the acceleration of gravity (in m/s²) when the spacecraft is at an altitude of 400km: </label><br>
+                <input type="text" id="l3_f1">
+            </div>
+            <div class="input-group">
+                <label>2. Calculate the magnitude of the total gravitational force (net force) on the spacecraft when it is at a distance of 300,000 km from the center of the Earth, along the line connecting the Earth and the Moon. In this position, both the Earth's gravity and the Moon's gravity must be considered: </label><br>
+                <input type="text" id="l3_f2">
+            </div>
+            
+            <button class="action-btn" onclick="validateL3()">Next Level</button>
+            <div class="sources">Data sources: <a href="https://en.wikipedia.org/wiki/Orion_(spacecraft)" target="_blank">Wikipedia: Orion (spacecraft)</a> | <a href="https://en.wikipedia.org/wiki/Moon" target="_blank">Wikipedia (Moon)</a></div>
+        </div>
+
+        <div id="level4" class="level-container hidden">
+            <h3>Level 4: Circular Motion and Lunar Orbit</h3>
+            <p>Let's approximate a hypothetical trajectory of the Orion spacecraft around the Moon as a uniform circular orbit at an altitude <strong>h = 10,000 km</strong> from the lunar surface (Moon Radius = 1737 km, Moon Mass = 7.35 × 10²² kg). For the orbit to be stable, the lunar gravitational force acts as the centripetal force.</p>
+            
+            <img src="orbita_lunare.jpg" alt="Lunar Orbit Representation" class="missione-img">
+            
+            <div class="input-group">
+                <label>1. Calculate the tangential velocity required to maintain this orbit (in m/s): </label><br>
+                <input type="text" id="l4_v">
+            </div>
+            <div class="input-group">
+                <label>2. What is the orbital period of the spacecraft (expressed in hours)? </label><br>
+                <input type="text" id="l4_t">
+            </div>
+            
+            <button class="action-btn" onclick="calcolaPunteggio()">FINISH MISSION AND VIEW SCORE</button>
+            <div id="risultatoFinale"></div>
+        </div>
+
+    </div>
+
+    <script>
+        function startMission() {
+            document.getElementById('level1').classList.remove('hidden');
+            document.getElementById('startBtn').style.display = 'none';
+            window.scrollTo({ top: document.getElementById('level1').offsetTop, behavior: 'smooth' });
+        }
+
+        function isCorrect(val, target) {
+            let n = parseFloat(String(val).replace(',', '.'));
+            return n >= target * 0.9 && n <= target * 1.1;
+        }
+
+        function validateL1() {
+            const qs = [
+                { name: 'q1', ans: 'B', container: 'q1_container' },
+                { name: 'q2', ans: 'C', container: 'q2_container' },
+                { name: 'q3', ans: 'D', container: 'q3_container' }
+            ];
+            
+            qs.forEach(q => {
+                const container = document.getElementById(q.container);
+                const selected = document.querySelector(`input[name="${q.name}"]:checked`);
+                const labels = container.querySelectorAll('.option-label');
+                
+                container.classList.remove('unanswered');
+                labels.forEach(l => l.classList.remove('choice-correct', 'choice-wrong'));
+
+                if (!selected) {
+                    container.classList.add('unanswered');
+                } else {
+                    const labelScelta = selected.parentElement;
+                    if (selected.value === q.ans) {
+                        labelScelta.classList.add('choice-correct');
+                    } else {
+                        labelScelta.classList.add('choice-wrong');
+                    }
+                }
+            });
+            document.getElementById('level2').classList.remove('hidden');
+            window.scrollTo({ top: document.getElementById('level2').offsetTop, behavior: 'smooth' });
+        }
+
+        function validateNumeric(id, target) {
+            const el = document.getElementById(id);
+            el.classList.remove('input-correct', 'input-wrong');
+            if (isCorrect(el.value, target)) el.classList.add('input-correct');
+            else el.classList.add('input-wrong');
+        }
+
+        function validateL2() {
+            validateNumeric('l2_fc', 2943);
+            validateNumeric('l2_v', 17.72);
+            validateNumeric('l2_f', 0.352);
+            document.getElementById('level3').classList.remove('hidden');
+            window.scrollTo({ top: document.getElementById('level3').offsetTop, behavior: 'smooth' });
+        }
+
+        function validateL3() {
+            validateNumeric('l3_f1', 8.69);
+            validateNumeric('l3_f2', 98.8);
+            document.getElementById('level4').classList.remove('hidden');
+            window.scrollTo({ top: document.getElementById('level4').offsetTop, behavior: 'smooth' });
+        }
+
+        function calcolaPunteggio() {
+            let score = 0;
+            if(document.querySelector('input[name="q1"]:checked')?.value === 'B') score += 10;
+            if(document.querySelector('input[name="q2"]:checked')?.value === 'C') score += 10;
+            if(document.querySelector('input[name="q3"]:checked')?.value === 'D') score += 10;
+            if(isCorrect(document.getElementById('l2_fc').value, 2943)) score += 8;
+            if(isCorrect(document.getElementById('l2_v').value, 17.72)) score += 8;
+            if(isCorrect(document.getElementById('l2_f').value, 0.352)) score += 8;
+            if(isCorrect(document.getElementById('l3_f1').value, 8.69)) score += 10;
+            if(isCorrect(document.getElementById('l3_f2').value, 98.8)) score += 10;
+            
+            validateNumeric('l4_v', 646.3);
+            validateNumeric('l4_t', 31.7);
+            if(isCorrect(document.getElementById('l4_v').value, 646.3)) score += 13;
+            if(isCorrect(document.getElementById('l4_t').value, 31.7)) score += 13;
+
+            document.getElementById('risultatoFinale').innerHTML = `
+                <div id="punteggioBox" style="color: ${score >= 60 ? '#2ecc71' : '#fc3d21'}">
+                    MISSION COMPLETED!<br>TOTAL SCORE: ${score}/100
+                </div>`;
+            window.scrollTo({ top: document.getElementById('risultatoFinale').offsetTop, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
